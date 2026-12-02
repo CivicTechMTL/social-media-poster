@@ -74,6 +74,11 @@ to three digits so they sort properly (`data/007`, `data/010.5`), but commands a
 - Text before a `:` in the talk title is set in bold.
 - Optional `"series": "Hacknight"` changes the heading from "Meetup #N".
 - Optional `"hide_photos": true` drops the photo circles but keeps the speaker names.
+- Optional `"blob_colors": ["#A3303F", "#2E7D4F", ...]` replaces the season's background blob colours
+  (the base wash stays seasonal). Colours cycle if there are fewer than the 7 blobs. Delete `bg.jpg`
+  (or pass `--reroll`) to regenerate the background after changing it.
+- Optional `"bg_seed": "2"` picks a different blob layout reproducibly (same as `--reroll 2`, but
+  saved with the event). Delete `bg.jpg` to regenerate after changing it; `--reroll` still overrides it.
 
 > **TODO:** Add support for 3+ speakers
 

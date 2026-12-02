@@ -78,6 +78,12 @@ dossier sont complétés par des zéros sur trois chiffres pour qu'ils se trient
 - Le texte avant un `:` dans le titre de la présentation est mis en gras.
 - L'option `"series": "Hacknight"` remplace « Meetup #N » dans l'en-tête.
 - L'option `"hide_photos": true` retire les cercles de photos, mais garde les noms des conférenciers.
+- L'option `"blob_colors": ["#A3303F", "#2E7D4F", ...]` remplace les couleurs saisonnières des taches
+  de l'arrière-plan (le fond de base reste saisonnier). Les couleurs se répètent s'il y en a moins que
+  les 7 taches. Supprimez `bg.jpg` (ou utilisez `--reroll`) pour régénérer l'arrière-plan après un changement.
+- L'option `"bg_seed": "2"` choisit une autre disposition des taches de façon reproductible (comme
+  `--reroll 2`, mais enregistré avec l'événement). Supprimez `bg.jpg` pour régénérer après un
+  changement; `--reroll` a toujours priorité.
 
 > **À FAIRE :** prendre en charge 3 conférenciers ou plus
 

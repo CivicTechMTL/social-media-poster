@@ -8,7 +8,7 @@ import hashlib
 import numpy as np
 from PIL import Image
 
-from .seasons import palette_for
+from .seasons import hex_to_rgb, palette_for
 
 SIZE = 1080
 
@@ -24,14 +24,17 @@ def render_background(
     n_blobs: int = 7,
     grain: float = 0.035,
     seed_salt: str = "",
+    blob_colors: list[str] | None = None,
 ) -> Image.Image:
     """Render a seasonal blob background for `date`.
 
     The palette comes from the date's season; blob layout is seeded from the
     date (plus optional `seed_salt` to reroll a layout you don't like).
+    `blob_colors` (hex strings) replaces the season's blob colours; the base wash stays seasonal.
     """
     colors, _ = palette_for(date)
-    base, blob_colors = colors[0], colors[1:]
+    base = colors[0]
+    blobs = [hex_to_rgb(c) for c in blob_colors] if blob_colors else colors[1:]
     rng = _rng_for(date, seed_salt)
 
     # Work on a normalised [-0.2, 1.2] grid so blobs can sit partly off-canvas.
@@ -47,7 +50,7 @@ def render_background(
     wsum += base_w
 
     for i in range(n_blobs):
-        color = blob_colors[i % len(blob_colors)]
+        color = blobs[i % len(blobs)]
         cx, cy = rng.uniform(-0.15, 1.15, 2)
         rx, ry = rng.uniform(0.22, 0.55, 2)
         theta = rng.uniform(0, np.pi)

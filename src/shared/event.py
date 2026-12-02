@@ -56,6 +56,8 @@ class Event:
     folder: Path | None = None
     series: str = "Meetup"  # heading word: "Meetup #N" or e.g. "Hacknight #N"
     hide_photos: bool = False  # no photo circles, e.g. when no speaker photo exists
+    blob_colors: list[str] | None = None  # hex colours overriding the season's background blobs
+    bg_seed: str = ""  # reshuffles the background blob layout, like --reroll but kept in data.json
 
     # ---- loading -----------------------------------------------------------
     @classmethod
@@ -82,6 +84,8 @@ class Event:
             folder=folder,
             series=d.get("series", "Meetup"),
             hide_photos=bool(d.get("hide_photos", False)),
+            blob_colors=d.get("blob_colors") or None,
+            bg_seed=str(d.get("bg_seed", "")),
         )
 
     # ---- titles --------------------------------------------------------------

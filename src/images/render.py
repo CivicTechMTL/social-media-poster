@@ -25,14 +25,15 @@ JPEG_OPTS = {"quality": 95, "subsampling": 0}  # 4:4:4 keeps the soft gradients 
 
 def event_background(ev: Event, reroll: str = "", save: bool = True) -> Image.Image:
     """The event's background: read from its bg.jpg, or generated (and saved, if `save`) when
-    that file is missing or `reroll` asks for a new blob layout."""
+    that file is missing or `reroll` asks for a new blob layout. The layout is seeded from the date
+    plus `reroll` if given, else the event's `bg_seed`."""
     path = ev.folder / BG_FILE if ev.folder else None
     if path and path.exists() and not reroll:
         img = Image.open(path).convert("RGB")
         if img.size != (SIZE, SIZE):  # fine: the template scales it to cover and centre-crops
             print(f"Info: {path} is {img.width}x{img.height}; it will be scaled/cropped to {SIZE}x{SIZE}.")
         return img
-    img = render_background(ev.date, seed_salt=reroll)
+    img = render_background(ev.date, seed_salt=reroll or ev.bg_seed, blob_colors=ev.blob_colors)
     if path and save:
         img.save(path, **JPEG_OPTS)
     return img
